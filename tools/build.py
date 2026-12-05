@@ -31,7 +31,8 @@ def parse_ref(ref):
     for part in vs.split(','):
         if '-' in part: a,b=part.split('-'); vers+=list(range(int(a),int(b)+1))
         else: vers.append(int(part))
-    return chap['book'].replace('\ufeff','').strip(),ch,vers,chap['verses']
+    book=chap['book'].replace('\ufeff','').strip().replace('啟示錄','启示录')
+    return book,ch,vers,chap['verses']
 def bible_block(ref,hl=None):
     book,ch,vers,vd=parse_ref(ref)
     hlset=set(int(x) for x in hl.split(',')) if hl else set()

@@ -1,4 +1,5 @@
-"""示意图：北国以色列／南国犹大／撒马利亚／耶斯列谷／亚述方向。非比例，不画精确疆界。"""
+"""示意图：耶路撒冷（圣殿、橄榄山、汲沦溪）与前539年巴比伦—玛代—波斯。
+非比例。文字只放在色块内，上下留白，缩到手机宽度时不互相叠压。"""
 import html
 def esc(s): return html.escape(s)
 def lines(txt,x,y,lh=16,anchor='middle',cls='svgt',extra=''):
@@ -11,184 +12,211 @@ def card(x,y,w,h,title,body,fill,tc='#fff',fs=13,lh=16):
     b=lines(body,x+w/2,y0+14,lh,'middle','',f'font-size="{fs}" font-weight="650" fill="{tc}"')
     return f'<g class="node"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}" stroke="rgba(0,0,0,.12)"/>{t}{b}</g>'
 
-def region():
-    """区域框。坐标手排：色块上下左右留白，360 宽的 viewBox 缩到约 335px 时文字仍在各自色块内。"""
-    W,H=360,1248
-    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="非比例示意图：北国以色列（撒马利亚、但、伯特利、耶斯列平原）、南国犹大（耶路撒冷），以及亚述与埃及的方向。不是历史疆界，也不是考古测绘图。">']
-    o.append('<rect class="sea" width="360" height="1248" rx="12"/>')
-    o.append('<rect x="10" y="10" width="340" height="34" rx="8" fill="#1d3d9e"/>')
-    o.append(lines('非比例示意图 · 不是行政疆界 · 不是考古测点',180,32,16,'middle','','font-size="12.5" font-weight="800" fill="#fff"'))
-    # panel 1 Israel
-    o.append('<rect x="10" y="54" width="340" height="548" rx="12" fill="var(--glass-strong)" stroke="#0a9b6b" stroke-width="2"/>')
-    o.append(lines('区域框 · 北在上 · 距离不按比例',180,78,16,'middle','svgt','font-size="14" font-weight="800"'))
-    o.append(lines('北国以色列',180,98,16,'middle','svgt','font-size="13" font-weight="700"'))
-    o.append(card(22,114,152,92,'但','金牛犊祭坛\n北境圣所\n王上12:29','#7a3ff2',fs=12.5,lh=16))
-    o.append(card(186,114,152,92,'加利利','前733被攻取\n北方首当其冲\n王下15:29','#0a84c6',fs=12.5,lh=16))
-    o.append(card(22,218,316,100,'耶斯列平原','米吉多至耶斯列谷\n何1:5 在此折断弓\n详见下方局部框','#e8590c',fs=13,lh=16))
-    o.append(card(22,330,152,96,'撒马利亚','北国的首都\n先知称我们的王\n何7:5','#e0245e',fs=12.5,lh=16))
-    o.append(card(186,330,152,96,'伯特利','金牛犊祭坛\n耶罗波安一世\n王上12:28','#7a3ff2',fs=12.5,lh=16))
-    o.append(card(22,438,152,88,'基列','约旦河东\n北方的地名\n先知所熟悉','#0a9b6b',fs=12.5,lh=16))
-    o.append(card(186,438,152,88,'亚述来向','自东北入侵\n前733与前722\n尼尼微在图外','#1d3d9e',fs=12.5,lh=16))
-    o.append(lines('埃及在图外西南：北国曾投靠埃及与亚述（何7:11）。',180,548,16,'middle','svgm','font-size="11.5"'))
-    o.append(lines('箭头只表方向，经文没有画出行军的精确路线。',180,568,16,'middle','svgm','font-size="11.5"'))
-    # panel 2 Judah
-    o.append('<rect x="10" y="616" width="340" height="236" rx="12" fill="var(--glass-strong)" stroke="#2d5be3" stroke-width="2"/>')
-    o.append(lines('南国犹大 · 耶路撒冷',180,640,16,'middle','svgt','font-size="14" font-weight="800"'))
-    o.append(card(22,656,316,112,'耶路撒冷','犹大的京城\n何1:7 要怜悯犹大家\n前701不靠弓刀蒙救\n王下19:35','#2d5be3',fs=13,lh=16))
-    o.append(lines('怜悯是白白的恩典，不是犹大比以色列更配。',180,792,16,'middle','svgm','font-size="11.5"'))
-    o.append(lines('北国灭亡成为南国的警钟（何4:15）。',180,814,16,'middle','svgm','font-size="11.5"'))
-    # panel 3 arrows
-    o.append('<rect x="10" y="866" width="340" height="352" rx="12" fill="var(--glass-strong)" stroke="#d99100" stroke-width="2"/>')
-    o.append(lines('两次入侵与图外方向',180,890,16,'middle','svgt','font-size="14" font-weight="800"'))
-    o.append('<path class="route dash" d="M36,918 L36,1168" stroke="#1d3d9e" style="stroke-width:2.5px"/>')
-    o.append('<polygon points="30,1164 36,1178 42,1164" fill="#1d3d9e"/>')
-    o.append(lines('北',36,912,16,'middle','svgt','font-size="12" font-weight="800"'))
-    o.append(card(56,916,280,88,'前733','提革拉毗列色三世\n攻取加利利与北方\n耶斯列平原首当其冲','#e0245e',fs=12.5,lh=16))
-    o.append(card(56,1016,280,88,'前722／721','撒缦以色与撒珥根\n攻陷撒马利亚\n北国灭亡 · 王下17:6','#7a3ff2',fs=12.5,lh=16))
-    o.append(card(56,1116,280,78,'埃及 · 图外西南','政治上的投靠\n何7:11 鸽子无智\n不是本图的疆界','#0a9b6b',fs=12.5,lh=16))
+def _stack(o, x, y, w, items, gap=12):
+    """items: (h, title, body, fill). Returns y after the last card."""
+    for h, title, body, fill in items:
+        o.append(card(x, y, w, h, title, body, fill, fs=12.5, lh=16))
+        y += h + gap
+    return y
+
+def jerusalem():
+    """圣殿山、妇女院、汲沦溪、橄榄山。色块纵向排列，避免标注打架。"""
+    W,H=360,1320
+    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="非比例示意图：耶路撒冷圣殿、妇女院与银库、汲沦溪谷、橄榄山，以及清早从橄榄山回到殿里的方向。不是考古平面图。">']
+    o.append('<rect class="sea" width="360" height="1320" rx="12"/>')
+    o.append('<rect x="10" y="10" width="340" height="36" rx="8" fill="#1d3d9e"/>')
+    o.append(lines('非比例示意 · 不是考古平面 · 北在上',180,33,16,'middle','','font-size="12.5" font-weight="800" fill="#fff"'))
+    o.append('<rect x="10" y="56" width="340" height="430" rx="12" fill="var(--glass-strong)" stroke="#2d5be3" stroke-width="2"/>')
+    o.append(lines('圣殿山 · 住棚节之后的清早',180,80,16,'middle','svgt','font-size="14" font-weight="800"'))
+    y=_stack(o,22,96,316,[
+        (92,'外院','百姓聚集听道\n耶稣坐下教训\n约8:2','#2d5be3'),
+        (100,'妇女院 · 银库','约8:20 提到银库\n地点宜说「很可能在附近」\n金灯台在节期照亮','#7a3ff2'),
+        (88,'节期的光','金灯台是礼仪背景\n紧接着他说\n「我是世界的光」','#d99100'),
+    ])
+    o.append(lines('灯台位置是示意，不是发掘坐标。',180,458,16,'middle','svgm','font-size="11.5"'))
+    o.append('<rect x="10" y="500" width="340" height="470" rx="12" fill="var(--glass-strong)" stroke="#0a9b6b" stroke-width="2"/>')
+    o.append(lines('橄榄山 → 汲沦溪 → 圣殿',180,524,16,'middle','svgt','font-size="14" font-weight="800"'))
+    o.append(card(22,544,316,96,'橄榄山','在圣殿东面\n约8:1 耶稣往那里去\n路21:37 夜间住宿','#0a9b6b',fs=12.5,lh=16))
+    o.append('<path class="route dash" d="M180,640 L180,668" stroke="#1d3d9e" style="stroke-width:2.5px"/>')
+    o.append('<polygon points="174,664 180,678 186,664" fill="#1d3d9e"/>')
+    o.append(card(22,682,316,88,'汲沦溪谷','隔在山与殿之间\n虚线只表清晨返回\n不是丈量过的路','#0a84c6',fs=12.5,lh=16))
+    o.append('<path class="route dash" d="M180,770 L180,798" stroke="#1d3d9e" style="stroke-width:2.5px"/>')
+    o.append('<polygon points="174,794 180,808 186,794" fill="#1d3d9e"/>')
+    o.append(card(22,812,316,88,'清早回到殿里','约8:2 的路线\n箭头只表方向\n东 → 西，过溪谷','#1d3d9e',fs=12.5,lh=16))
+    o.append(lines('路加福音21:37–38 与这段几乎同景。',180,932,16,'middle','svgm','font-size="11.5"'))
+    o.append('<rect x="10" y="984" width="340" height="312" rx="12" fill="var(--glass-strong)" stroke="#e8590c" stroke-width="2"/>')
+    o.append(lines('附近地名 · 仍是示意',180,1008,16,'middle','svgt','font-size="14" font-weight="800"'))
+    o.append(card(22,1024,152,110,'西罗亚池','住棚节打水\n浇在祭坛旁\n约7:37 活水','#e8590c',fs=12.5,lh=16))
+    o.append(card(186,1024,152,110,'伯大尼','橄榄山东坡\n常与住宿相连\n不在本段正文','#7a3ff2',fs=12.5,lh=16))
+    o.append(lines('两块并排，文字留在各自色块里。',180,1162,16,'middle','svgm','font-size="11.5"'))
+    o.append(lines('本图不画城墙轮廓，以免冒充测绘图。',180,1184,16,'middle','svgm','font-size="11.5"'))
+    o.append(lines('标「非比例示意」。',180,1206,16,'middle','svgm','font-size="11.5"'))
     o.append('</svg>')
     return ''.join(o)
 
-def jezreel():
-    W,H=360,900
-    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="耶斯列谷局部示意图：耶斯列城、米吉多、基利波山、他泊山，以及拿伯、耶户、折弓三件相关的事。非比例。">']
-    o.append('<rect class="sea" width="360" height="900" rx="12"/>')
-    o.append('<rect x="10" y="10" width="340" height="34" rx="8" fill="#e8590c"/>')
-    o.append(lines('局部框 · 耶斯列谷 · 非比例',180,32,16,'middle','','font-size="13" font-weight="800" fill="#fff"'))
-    o.append('<rect x="10" y="54" width="340" height="826" rx="12" fill="var(--glass-strong)" stroke="#e8590c" stroke-width="2"/>')
-    o.append(lines('北在上 · 山名只表通常方位',180,78,16,'middle','svgt','font-size="14" font-weight="800"'))
-    o.append(card(22,96,152,100,'他泊山','谷的北缘\n地标\n不是测点','#0a84c6',fs=12.5,lh=16))
-    o.append(card(186,96,152,100,'米吉多','谷地西端\n古代要道\n与平原并提','#2d5be3',fs=12.5,lh=16))
-    o.append(card(22,208,152,100,'耶斯列城','城在谷中\n拿伯的葡萄园\n在其附近','#e0245e',fs=12.5,lh=16))
-    o.append(card(186,208,152,100,'基利波山','谷的南缘\n扫罗战死之地\n撒上31','#7a3ff2',fs=12.5,lh=16))
-    o.append(lines('同一条谷里的三件事',180,336,16,'middle','svgt','font-size="14" font-weight="800"'))
-    o.append(card(22,352,316,112,'拿伯的葡萄园','亚哈夺园、耶洗别害命\n流血从这里被记住\n王上21','#e0245e',fs=13,lh=16))
-    o.append(card(22,476,316,112,'耶户在耶斯列','杀约兰与耶洗别\n也波及犹大王室\n王下9至10章','#7a3ff2',fs=13,lh=16))
-    o.append(card(22,600,316,112,'折断以色列的弓','何1:5 所指的平原\n前733与前722战败\n国在此被打断','#1d3d9e',fs=13,lh=16))
-    o.append(lines('三件事放在同一框里，是为了听见名字的回声。',180,740,16,'middle','svgm','font-size="11.5"'))
-    o.append(lines('城与山的圆点没有画出，避免和文字叠在一起。',180,762,16,'middle','svgm','font-size="11.5"'))
-    o.append(lines('这不是海拔图，也不是考古平面图。',180,784,16,'middle','svgm','font-size="11.5"'))
-    o.append('</svg>')
-    return ''.join(o)
-
-def _pills(x,y,w,judge,rev):
-    gap=12
-    pw=(w-gap)/2
-    h=78
-    a=card(x,y,pw,h,'审判',judge,'#e0245e',fs=12.5,lh=16)
-    b=card(x+pw+gap,y,pw,h,'反转',rev,'#0a9b6b',fs=12.5,lh=16)
-    return a+b
-
-def family():
-    W,H=360,980
-    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="何西阿与歌篾的家谱式图：儿子耶斯列、女儿罗路哈玛、儿子罗阿米。每个名字旁有审判与反转两色标签。">']
-    o.append('<rect class="sea" width="360" height="980" rx="12"/>')
-    o.append(card(20,12,320,72,'何西阿的家','三个孩子是三篇活的讲章','#1d3d9e',fs=13,lh=16))
-    o.append(card(16,100,160,96,'何西阿','备利的儿子\n名字意为拯救\n与约书亚同根','#2d5be3',fs=12.5,lh=16))
-    o.append(card(184,100,160,96,'歌篾','滴拉音的女儿\n何1:3 所娶\n不忠的妻子','#e0245e',fs=12.5,lh=16))
-    o.append('<path d="M180,196 L180,228" stroke="#596277" stroke-width="2.4"/>')
-    o.append(card(20,228,320,78,'耶斯列 · 儿子','神播种，也可指神播散','#e8590c',fs=13,lh=16))
-    o.append(_pills(20,318,320,'讨耶户家的罪\n弓在平原折断','日后称为栽种\n耶斯列的大日'))
-    o.append(card(20,412,320,78,'罗·路哈玛 · 女儿','不蒙怜悯','#7a3ff2',fs=13,lh=16))
-    o.append(_pills(20,502,320,'收回母腹般的爱\n不再怜悯以色列家','后来仍要怜悯\n彼前2:10'))
-    o.append(card(20,596,320,78,'罗·阿米 · 儿子','非我民','#e0245e',fs=13,lh=16))
-    o.append(_pills(20,686,320,'圣约公式被倒转\n我也不是你们的神','永生神的儿子\n罗9:26'))
-    o.append(lines('左红为审判，右绿为反转。第2、3个孩子是否亲生，经文没有断定。',180,792,16,'middle','svgm','font-size="11.5"'))
-    o.append(lines('断奶的间隔表示宣告是渐进的（何1:8）。',180,814,16,'middle','svgm','font-size="11.5"'))
+def babylon():
+    """前539年：巴比伦、两河、俄庇斯、西帕尔、玛代与波斯。路线做成一列色块。"""
+    W,H=360,1288
+    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="非比例示意图：前539年巴比伦、幼发拉底与底格里斯、俄庇斯、西帕尔、苏萨、埃克巴坦那与波斯腹地，以及古列进军的方向。">']
+    o.append('<rect class="sea" width="360" height="1288" rx="12"/>')
+    o.append('<rect x="10" y="10" width="340" height="36" rx="8" fill="#7a3ff2"/>')
+    o.append(lines('前539年 · 非比例示意 · 不是疆界',180,33,16,'middle','','font-size="12.5" font-weight="800" fill="#fff"'))
+    o.append('<rect x="10" y="56" width="340" height="760" rx="12" fill="var(--glass-strong)" stroke="#7a3ff2" stroke-width="2"/>')
+    o.append(lines('自北而南的地名框',180,80,16,'middle','svgt','font-size="14" font-weight="800"'))
+    o.append(lines('距离不按比例 · 河名写在色块内',180,100,16,'middle','svgm','font-size="11.5"'))
+    items=[
+        (96,'埃克巴坦那','玛代旧都 · 在东北\n古列约前550兼并玛代\n城在本图最北','#0a84c6'),
+        (96,'俄庇斯','底格里斯河畔\n前539秋巴比伦军败\n进军的第一站','#e0245e'),
+        (88,'西帕尔','不战而降\n在巴比伦之北\n第二站','#e8590c'),
+        (104,'巴比伦','幼发拉底河边\n伯沙撒的筵席在此\n当夜城被进入','#7a3ff2'),
+        (96,'苏萨','后来波斯行政中心\n在巴比伦之东\n以斯帖记的书珊','#0a9b6b'),
+        (96,'帕萨尔加德','波斯腹地\n古列起兵之处\n远在东南方','#1d3d9e'),
+    ]
+    y=118
+    for h,t,b,c in items:
+        o.append(card(22,y,316,h,t,b,c,fs=12.5,lh=16))
+        y += h
+        if t!='帕萨尔加德':
+            o.append(f'<path d="M180,{y} L180,{y+10}" stroke="#596277" stroke-width="2"/>')
+            y += 10
+    o.append('<rect x="10" y="832" width="340" height="430" rx="12" fill="var(--glass-strong)" stroke="#d99100" stroke-width="2"/>')
+    o.append(lines('进军方向与远方的耶路撒冷',180,856,16,'middle','svgt','font-size="14" font-weight="800"'))
+    o.append(card(22,876,316,100,'古列的路线','俄庇斯 → 西帕尔 → 巴比伦\n将领乌格巴鲁入城\n箭头只表方向','#d99100',fs=12.5,lh=16))
+    o.append(card(22,988,316,100,'耶路撒冷','在西方很远\n圣殿器皿从这里被掳\n不与巴比伦画在同一比例','#2d5be3',fs=12.5,lh=16))
+    o.append(card(22,1100,316,96,'幼发拉底改道','希罗多德与色诺芬所记\n本站标为「相传」\n不是经文的句子','#0a9b6b',fs=12.5,lh=16))
+    o.append(lines('两河的名字写在俄庇斯与巴比伦色块里。',180,1224,16,'middle','svgm','font-size="11.5"'))
+    o.append(lines('不另画会互相压住的河线标签。',180,1246,16,'middle','svgm','font-size="11.5"'))
     o.append('</svg>')
     return ''.join(o)
 
 def mindmap():
     W,H=360,760
-    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="思维导图：何西阿书1章，从背景到三个要点，再到新妇主线的闭环。">']
+    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="思维导图：相信满有怜悯和恩慈的耶稣，从背景到三点，再到闭环。">']
     o.append('<rect class="sea" width="360" height="760" rx="12"/>')
-    o.append(card(30,12,300,72,'何西阿书1章','一镜三名一然而','#1d3d9e',fs=13,lh=16))
+    o.append(card(30,12,300,72,'相信这位耶稣','墙上定罪 · 地上留情','#1d3d9e',fs=13,lh=16))
     rows=[
-        (100,'#e8590c','背景','耶罗波安二世的繁荣\n巴力、牛犊、亚述'),
-        (214,'#e0245e','一 · 命令娶','婚姻是镜子\n圣约就是婚约'),
-        (328,'#7a3ff2','二 · 三个名字','耶斯列 · 罗路哈玛\n罗阿米：非我民'),
-        (442,'#2d5be3','三 · 顺服与然而','先知没有讨价还价\n非我民成为儿子'),
-        (556,'#0a9b6b','闭环','创2的婚姻到启19\n罪、救赎、感恩'),
+        (100,'#e8590c','背景','约翰与住棚节\n但以理书5 · 前539'),
+        (214,'#e0245e','一 · 阴谋','妇人被当作道具\n律法被当作武器'),
+        (328,'#7a3ff2','二 · 回应','弯腰画字\n谁是没有罪的'),
+        (442,'#2d5be3','三 · 赦免','我也不定你的罪\n去吧，不要再犯罪'),
+        (556,'#0a9b6b','闭环','公义与怜悯\n在基督里相遇'),
     ]
     prev=84
     for y,c,t,b in rows:
         o.append(f'<path d="M180,{prev} L180,{y}" stroke="{c}" stroke-width="3" opacity=".8"/>')
         o.append(card(30,y,300,100,t,b,c,fs=13,lh=17))
         prev=y+100
-    o.append(lines('缩小到手机宽度时，文字仍留在各自色块内。',180,732,16,'middle','svgm','font-size="11.5"'))
+    o.append(lines('缩小以后，每行字仍留在色块内。',180,732,16,'middle','svgm','font-size="11.5"'))
     o.append('</svg>')
     return ''.join(o)
 
-def paths():
-    W,H=360,520
-    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="流程图：离弃耶和华的旧路，与然而之后恩典的新路。">']
-    o.append('<rect class="sea" width="360" height="520" rx="12"/>')
-    o.append(lines('旧路与恩典的新路',180,28,16,'middle','svgt','font-size="15" font-weight="800"'))
-    old=['享恩归巴力','离弃耶和华','耶斯列折弓','不蒙怜悯','非我民']
-    new=['然而','应许如海沙','新郎舍命','圣灵赐新心','你是我的民']
-    for i,t in enumerate(old):
-        y=48+i*86
-        o.append(card(12,y,160,70,f'旧 {i+1}',t,'#e0245e',fs=13,lh=16))
-        if i<len(old)-1:
-            o.append(f'<path d="M92,{y+70} L92,{y+86}" stroke="#e0245e" stroke-width="2.4"/>')
-    for i,t in enumerate(new):
-        y=48+i*86
-        o.append(card(188,y,160,70,f'新 {i+1}',t,'#0a9b6b',fs=13,lh=16))
-        if i<len(new)-1:
-            o.append(f'<path d="M268,{y+70} L268,{y+86}" stroke="#0a9b6b" stroke-width="2.4"/>')
+def _path(title, steps, color, label):
+    W,H=360,48+len(steps)*86
+    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(label)}">']
+    o.append(f'<rect class="sea" width="360" height="{H}" rx="12"/>')
+    o.append(lines(title,180,28,16,'middle','svgt','font-size="15" font-weight="800"'))
+    for i,t in enumerate(steps):
+        y=44+i*86
+        o.append(card(40,y,280,70,f'{i+1}',t,color,fs=13,lh=16))
+        if i<len(steps)-1:
+            o.append(f'<path d="M180,{y+70} L180,{y+86}" stroke="{color}" stroke-width="2.4"/>')
     o.append('</svg>')
     return ''.join(o)
+
+def path_king():
+    return _path('伯沙撒的路',['知道真理','骄傲亵渎','指头写字','惊惶不自卑','被称亏欠','当夜灭亡'],'#e0245e','流程图：伯沙撒知道却不自卑，当夜灭亡。')
+def path_acc():
+    return _path('控告者的路',['拿律法照人','设下陷阱','被话击中','离开现场','不归向主','继续敌对'],'#7a3ff2','流程图：控告者被良心击中后离开，却不归向基督。')
+def path_grace():
+    return _path('恩典的路',['被律法定罪','站在主前','称他为主','他承担定罪','不要再犯罪','跟从真光'],'#0a9b6b','流程图：罪人站在耶稣面前，先得赦免，再被呼召离开罪。')
 
 def loop_redemptive():
-    W,H=360,820
-    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="救赎历史闭环：从亚伯拉罕的应许，经西乃婚约与北国背约，到基督、福音与羔羊婚筵。">']
-    o.append('<rect class="sea" width="360" height="820" rx="12"/>')
+    W,H=360,900
+    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="救赎历史闭环：从巴比伦的审判之夜，到圣殿里的耶稣、十字架与末日不被定罪。">']
+    o.append('<rect class="sea" width="360" height="900" rx="12"/>')
     o.append(lines('救赎历史闭环',180,28,16,'middle','svgt','font-size="15" font-weight="800"'))
     steps=[
-        ('亚伯拉罕','后裔如海沙','#0a9b6b'),
-        ('西乃','神娶以色列为妻','#0a84c6'),
-        ('北国','牛犊、巴力、背约','#e0245e'),
-        ('何西阿','用婚姻把罪显出来','#e8590c'),
-        ('前722','罗阿米在历史上应验','#7a3ff2'),
-        ('基督','一个首领，新郎舍命','#2d5be3'),
-        ('福音','非我民成为子民','#0a9b6b'),
-        ('婚筵','启19与启21的完成','#d99100'),
+        ('巴比伦之夜','神的指头写审判','#e0245e'),
+        ('古列谕令','器皿归还，百姓回归','#e8590c'),
+        ('第二圣殿','比殿更大的坐着教训','#0a84c6'),
+        ('各各他','审判者成为被定罪者','#7a3ff2'),
+        ('复活升天','他是审判全地的主','#2d5be3'),
+        ('今日','信他的人不被定罪','#0a9b6b'),
+        ('末日','名字在生命册上的进入','#d99100'),
     ]
     for i,(a,b,c) in enumerate(steps):
-        y=44+i*90
-        o.append(card(70,y,220,72,a,b,c,fs=13,lh=18))
+        y=44+i*112
+        o.append(card(70,y,220,88,a,b,c,fs=13,lh=18))
         if i<len(steps)-1:
-            o.append(f'<path d="M180,{y+72} L180,{y+90}" stroke="{c}" stroke-width="2.4" stroke-dasharray="4 3"><animate attributeName="stroke-dashoffset" from="14" to="0" dur="1s" repeatCount="indefinite"/></path>')
-    o.append('<path d="M292,80 C348,360 348,620 292,746" fill="none" stroke="#1d3d9e" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>')
-    o.append(lines('虚线回到同一位神的应许，不是另立一位神。',180,792,16,'middle','svgm','font-size="11.5"'))
+            o.append(f'<path d="M180,{y+88} L180,{y+112}" stroke="{c}" stroke-width="2.4" stroke-dasharray="4 3"/>')
+    o.append(lines('虚线向下，不是另立一位神。',180,860,16,'middle','svgm','font-size="11.5"'))
+    o.append(lines('公义与怜悯在同一位基督里。',180,882,16,'middle','svgm','font-size="11.5"'))
     o.append('</svg>')
     return ''.join(o)
 
 def triad():
     W,H=360,460
-    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="罪、救赎、感恩：歌篾般的不忠，新郎为新妇舍命，并以忠贞回应。">']
+    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="罪、救赎、感恩：律法显出亏欠，基督承担定罪，蒙赦免的人离开罪。">']
     o.append('<rect class="sea" width="360" height="460" rx="12"/>')
     o.append(lines('罪 — 救赎 — 感恩',180,28,16,'middle','svgt','font-size="15" font-weight="800"'))
-    o.append(card(24,46,312,100,'① 罪','这地大行淫乱\n三个名字宣判审判\n我常把恩赐归给别神','#e0245e',fs=14,lh=18))
+    o.append(card(24,46,312,100,'① 罪','伯沙撒、控告者、妇人\n都被称在天平里\n人人显出亏欠','#e0245e',fs=14,lh=18))
     o.append('<path d="M180,146 L180,166" stroke="#596277" stroke-width="2.4"/>')
-    o.append(card(24,166,312,108,'② 救赎','然而，你们是儿子\n基督为不忠的新妇舍命\n不是因为她先变忠贞','#2d5be3',fs=14,lh=18))
+    o.append(card(24,166,312,108,'② 救赎','唯一无罪的被定罪\n好叫罪人不定罪\n不是对罪睁一只眼','#2d5be3',fs=14,lh=18))
     o.append('<path d="M180,274 L180,294" stroke="#596277" stroke-width="2.4"/>')
-    o.append(card(24,294,312,108,'③ 感恩','称呼他为丈夫\n唯独敬拜，婚姻贞洁\n在祷告中感谢','#0a9b6b',fs=14,lh=18))
-    o.append(lines('这是蒙恩之后的生活，不是赚得爱的方法。',180,430,16,'middle','svgm','font-size="12"'))
+    o.append(card(24,294,312,108,'③ 感恩','先说不定罪\n后说不要再犯罪\n真信心必结果子','#0a9b6b',fs=14,lh=18))
+    o.append(lines('次序不能颠倒：恩典在前，离开罪在后。',180,430,16,'middle','svgm','font-size="12"'))
     o.append('</svg>')
     return ''.join(o)
 
-REG={'region':region,'jezreel':jezreel,'family':family,'mindmap':mindmap,'paths':paths,'loop-redemptive':loop_redemptive,'triad':triad}
+def scale():
+    W,H=360,640
+    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="对照图：伯沙撒在天平上显出亏欠；妇人与基督的义被十字架托起。非比例。">']
+    o.append('<rect class="sea" width="360" height="640" rx="12"/>')
+    o.append(lines('墙上的字 · 地上的字',180,28,16,'middle','svgt','font-size="15" font-weight="800"'))
+    o.append(card(20,48,320,78,'同一位神的天平','左盘下沉 · 右盘被十字架托住','#1d3d9e',fs=13,lh=16))
+    o.append(card(16,146,158,150,'左 · 伯沙撒','被称，显出亏欠\n知道却不自卑\n当夜被杀','#e0245e',fs=12.5,lh=16))
+    o.append(card(186,146,158,150,'右 · 妇人','罪是真实的\n站在耶稣面前\n听见不定罪','#0a9b6b',fs=12.5,lh=16))
+    o.append(card(20,314,320,110,'差别不在谁更好','她不是比王更轻\n她站在要被定罪的主面前\n他的义托住右盘','#2d5be3',fs=13,lh=16))
+    o.append(card(20,438,320,110,'不要说成经文没有的话','不是重写墙上的四个字\n也不是经文写明地上是十诫\n只说呼应、对照','#d99100',fs=13,lh=16))
+    o.append(lines('两栏并排，字都在色块里面。',180,580,16,'middle','svgm','font-size="11.5"'))
+    o.append(lines('这是神学对照，不是经文的方程式。',180,602,16,'middle','svgm','font-size="11.5"'))
+    o.append('</svg>')
+    return ''.join(o)
+
+def fingers():
+    W,H=360,520
+    o=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="神的指头：西奈写律法，巴比伦写审判，耶稣在地上画字。">']
+    o.append('<rect class="sea" width="360" height="520" rx="12"/>')
+    o.append(lines('三处「指头」',180,28,16,'middle','svgt','font-size="15" font-weight="800"'))
+    o.append(card(24,48,312,100,'出埃及记31:18','神用指头写的石版\n律法从神而来','#0a84c6',fs=14,lh=18))
+    o.append('<path d="M180,148 L180,168" stroke="#596277" stroke-width="2.4"/>')
+    o.append(card(24,168,312,100,'但以理书5:5、24','指头在粉墙上写字\n审判临到不肯自卑的王','#e0245e',fs=14,lh=18))
+    o.append('<path d="M180,268 L180,288" stroke="#596277" stroke-width="2.4"/>')
+    o.append(card(24,288,312,120,'约翰福音8:6、8','道成肉身的主弯腰画字\n经文没有说写了什么\n要听的是他说的话','#0a9b6b',fs=14,lh=18))
+    o.append(lines('路加福音11:20 的「能力」原文作「指头」。',180,440,16,'middle','svgm','font-size="12"'))
+    o.append(lines('那是呼应，不是本段的明文。',180,462,16,'middle','svgm','font-size="12"'))
+    o.append(lines('讲台用「呼应」，不要说成经文写明。',180,484,16,'middle','svgm','font-size="12"'))
+    o.append('</svg>')
+    return ''.join(o)
+
+REG={
+ 'jerusalem':jerusalem,'babylon':babylon,'mindmap':mindmap,
+ 'path-king':path_king,'path-accusers':path_acc,'path-grace':path_grace,
+ 'loop-redemptive':loop_redemptive,'triad':triad,'scale':scale,'fingers':fingers,
+}
 CAP={
- 'region':'示意图，不是比例地图。上框是北国：但与伯特利的金牛犊、加利利、耶斯列平原、撒马利亚与基列，并标明亚述自东北而来。中框是犹大与耶路撒冷。下框用箭头标出约前733年与前722/721年两次打击，埃及在图外西南。不同时代的行政疆界没有画出。城点不是考古坐标。',
- 'jezreel':'耶斯列谷局部框：他泊山在北、基利波山在南、米吉多在西、耶斯列城在谷中，都是通常的方位，不是测量数据。三张色块对应拿伯、耶户、以及何西阿书1:5的折弓。',
- 'family':'家谱式图。何西阿与歌篾之下是三个孩子。每个名字下有两色标签：红色是审判，绿色是后来的反转。',
+ 'jerusalem':'示意图，不是比例地图，也不是考古测绘图。上框是圣殿：外院、妇女院与银库、节期的灯。中框用虚线标出清晨从橄榄山经过汲沦溪回到殿里的方向。下框是西罗亚池与伯大尼的通常方位。城墙与精确点位没有画出。',
+ 'babylon':'前539年的地名框，北在上，距离不按比例。俄庇斯在底格里斯河畔，巴比伦在幼发拉底河边，河名写在色块里。进军方向是俄庇斯、西帕尔、巴比伦。耶路撒冷远在西方，不与巴比伦画成同一比例。改道幼发拉底是古代史家的记述，标为相传。',
  'mindmap':'讲章思维导图。色块上下相接，缩小到手机宽度时文字仍留在色块内。',
- 'paths':'两条路。左为离弃之约的旧路，右为「然而」之后恩典的新路。',
- 'loop-redemptive':'救赎历史闭环。右侧虚线表示终点不是另一位神，而是同一位神的应许在羔羊婚筵里完成。',
- 'triad':'海德堡要理问答问2的三件事，用在本讲：罪、救赎、感恩。',
+ 'path-king':'伯沙撒的路：有知识，却不自卑，天平显出亏欠，当夜灭亡。',
+ 'path-accusers':'控告者的路：被良心击中而离开，却没有归向耶稣，后来仍拿石头对付他（约8:59）。',
+ 'path-grace':'恩典的路：先不定罪，后不要再犯罪。次序不能颠倒。',
+ 'loop-redemptive':'救赎历史闭环。巴比伦的审判之夜，通向回归、第二圣殿、十字架和「信的人不被定罪」。',
+ 'triad':'海德堡要理问答的三件事用在本讲：罪、救赎、感恩。感恩是蒙赦免之后的果子。',
+ 'scale':'左右对照。左盘是伯沙撒的亏欠，右盘是站在基督面前的罪人。差别不是她更轻，而是他担当了定罪。',
+ 'fingers':'三处指头：写律法、写审判、在地上画字。第三处写了什么，经文没有说。',
 }
 def render(name):
     name=name.strip(); svg=REG[name]()
-    cls='svg-wrap map' if name in ('region','jezreel') else 'svg-wrap'
+    cls='svg-wrap map' if name in ('jerusalem','babylon') else 'svg-wrap'
     return f'<figure class="{cls}">{svg}<figcaption class="svg-cap">{esc(CAP[name])}</figcaption></figure>'

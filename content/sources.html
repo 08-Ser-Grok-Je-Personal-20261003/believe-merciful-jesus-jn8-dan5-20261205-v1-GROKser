@@ -1,0 +1,76 @@
+title: 资料与核对
+h1: 资料来源 · 逐字核对 · 界限
+lead: 信经与信条只从 ccifellowship.org 的文本注入，经文只用和合本。此页写明核对怎样做，以及哪些话只是一般背景、释义或意译。
+badges: 逐字核对｜来源清单｜一般知识已标明｜加尔文仅释义
+---
+<section>
+<h2 id="how">怎样保证逐字</h2>
+<ol>
+<li><b>只注入，不手打信条。</b>三大信经、海德堡要理问答、比利时信条、多特信经来自 <code>data/bop.json</code>（由 ccifellowship.org 页面解析）。和合本来自 getbible.net 的 <code>cus</code>。讲章里的引句用宏生成；构建时若片段不是来源的子串，构建会失败。</li>
+<li><b>再独立抓一次。</b><code>tools/verify.py</code> 在线重抓相关页面，把站内文字块与引句去掉脚注号、标签和空白后比对。</li>
+</ol>
+<p>自行复核：<code>python3 tools/verify.py</code>，然后 <code>python3 tools/build.py</code>，把报告写入本页。结果文件是 <code>reports/verify.json</code> 与 <code>reports/verify.txt</code>。</p>
+</section>
+
+<section>
+<h2 id="report">核对报告</h2>
+{{verify:report}}
+</section>
+
+<section>
+<h2 id="cci">用了 ccifellowship.org 的哪些部分</h2>
+<div class="table-wrap wide"><table><thead><tr><th>内容</th><th>页面</th><th>在本站</th></tr></thead><tbody>
+<tr><td>使徒信经、尼西亚信经、亚他那修信经</td><td><a href="https://ccifellowship.org/books/book-of-praise/creeds">普世信经目录</a>及其三页</td><td><a href="creeds.html">背诵</a>、<a href="compare.html">对比</a></td></tr>
+<tr><td>海德堡要理问答</td><td><a href="https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism">要理问答</a></td><td><a href="hc.html">全文</a>与<a href="tfu.html">精选</a></td></tr>
+<tr><td>比利时信条</td><td><a href="https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession">比利时信条</a></td><td><a href="bc.html">全文</a>与精选</td></tr>
+<tr><td>多特信经</td><td><a href="https://ccifellowship.org/books/book-of-praise/confessions/canons-of-dort">多特信经</a></td><td><a href="cd.html">全文</a>与精选</td></tr>
+</tbody></table></div>
+<h3 id="srcpages">信经简介等被引用的页面</h3>
+<p class="sermon-note">下表只列出内容里实际用宏引用过的页面。片段在构建时与存档比对，并在核对脚本中与在线页面比对。</p>
+{{srclist:list}}
+<h3 id="used">讲章与专题直接引用的条文</h3>
+{{usedlist:list}}
+</section>
+
+<section>
+<h2 id="other">其他资料</h2>
+<div class="table-wrap wide"><table><thead><tr><th>资料</th><th>用途</th><th>状态</th></tr></thead><tbody>
+<tr><td>和合本，getbible.net 的 cus</td><td>但以理书、约翰福音，以及页内其他经文</td><td>核对脚本会按节在线重抓比对。该数据把传统的7:53并入8:1</td></tr>
+<tr><td>本站手绘示意图</td><td>耶路撒冷（圣殿、橄榄山、汲沦）与前539年巴比伦—玛代—波斯</td><td>非比例、非疆界、非考古测点。标签写在色块内</td></tr>
+<tr><td>ccifellowship.org 上信经页的简介，以及洛杉矶改革宗恩约教会「我们的信仰」中的一句</td><td>信经对比页的历史说明</td><td>只以宏引用，并在线核对。简介与信经正文在版面上分开</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2 id="not">没有当作引文的内容</h2>
+<div class="callout warn"><b class="t">以下是整理、释义或意译，不是逐字引文</b>
+<ul>
+<li><b>作者与年代。</b>使徒约翰、约主后85–95年、以弗所，是早期教会见证与常见导论，书卷本身没有署名。但以理为前六世纪的作者，是改革宗按经文自述与主耶稣的引用所持的立场；晚期成书说本站不采纳。耶稣生平的「约主后29或32年」「30或33年」依不同年代系统，一律加「约」。</li>
+<li><b>抄本。</b>P66（约200）、P75（约175–225）、西乃与梵蒂冈抄本（四世纪）、伯撒抄本（约400），以及段落被放在别处的现象，是通行学术描述。奥古斯丁认为有人因怕纵容奸淫而删去此段，这里只转述。《使徒教训》与武加大的提及同样是背景，不是引文。</li>
+<li><b>加尔文。</b>只作释义：他注意到希腊教父较少讲解这段，但仍因拉丁教会接受、许多希腊抄本有这段、内容与使徒精神相合而照样讲解。本站没有把他的拉丁文或任何中文译本当成逐字引文。可对照的英译在 CCEL：<a href="https://ccel.org/ccel/calvin/calcom34/calcom34.xiv.i.html">《约翰福音注释》卷</a>（页内检索 John 8）。若链接日后改动，以 CCEL 书目为准，不把网页句子抄进本站。</li>
+<li><b>奥古斯丁。</b>《约翰福音讲道》第33篇那句「可怜的人与怜悯」，只释义，不给出中文逐字引文。拉丁文 misera / misericordia 只作词形提示。</li>
+<li><b>Ridderbos、Carson。</b>概括其常见立场：这段很可能不属于约翰福音原稿，但所记之事可能真实。不是引文。教会正式立场以各教会文件为准。</li>
+<li><b>伯沙撒与前539年。</b>拿波尼度圆柱、编年史、提玛、共治、「第三」位、提斯利月16日的换算，是出土文献的通行说明。希罗多德与色诺芬所记的幼发拉底改道，标为「相传」。米底亚人大利乌的三种身份只并列，不下定论。亚兰文弥尼、提客勒、毗勒斯的字义与谐音，是通行语言知识。宫殿白灰泥墙、住棚节打水与金灯、拉比坐着教导，是通行背景。</li>
+<li><b>希腊文。</b>γύναι、κύριε、κατακρίνω 用来说明称呼和「定罪」这个词，不是信条。</li>
+<li><b>威斯敏斯特信条与大小要理。</b>只在<a href="tfu.html#wcf">信条精选</a>作意译，无引号，未抓取原文。包括信条1:8、11章、15章，小要理第33、87问，大要理第138–139问。</li>
+<li><b>诗歌。</b>圣诗第19首、圣诗第23首1–3节、韵诗第6篇1–3节、诗篇／韵诗23篇，只列编号。韵诗与诗篇篇号的对应是假定。圣诗第23首不是诗篇23篇。所附诗篇是和合本经文，不是歌词。</li>
+<li><b>地图。</b>手绘示意图。城与河的名字写在色块里，避免在窄屏上叠在一起。没有使用地图底图冒充精确边界。</li>
+<li><b>三大信经的其他中文译本</b>可能用字不同。例如有的译本把尼西亚信经说成「为我们人类，并为了我们的救恩，从天降临」。本站只采用 ccifellowship.org 的文本：「为了拯救我们，他从天上降世为人。」</li>
+<li><b>尼西亚信经与「和子」。</b>对比页若提到东西方对圣灵「从子而出」的分歧，历史说明以站内已核对的简介为准；圣经依据的列举是常见讲法，不是新的信条句子。</li>
+</ul></div>
+<div class="callout hard"><b class="t">源站简介里的一处编号</b><p>ccifellowship.org 对亚他那修信经的简介称第二部分包括第29–43点，正文编号止于第42点。本站照录，不自行改正。正文与简介在<a href="creeds.html">信经页</a>都看得到。</p></div>
+</section>
+
+<section>
+<h2 id="limits">使用上的限制</h2>
+<ul>
+<li>示意图的箭头不是古列军队或耶稣清晨脚步的实测路线。</li>
+<li>讲章的教义不挂在「前539年10月12日」这一个换算上。换算若差几天，但以理书第5章的信息不变。</li>
+<li>本段不是性犯罪受害者的处置指南。被伤害的人需要保护。耶稣恢复的是被当众羞辱之人的尊严，不是要求人留在危险里。</li>
+<li>不可把「谁没有罪」讲成政府与教会从此不能判断是非。</li>
+<li>朗读使用浏览器的语音合成，站内没有录音。</li>
+<li>若 ccifellowship.org 日后改字，请重跑抓取与 <code>tools/verify.py</code>。</li>
+<li>站点放在仓库根目录，已含 <code>.nojekyll</code>。页面与样式都用相对链接，因此也可以放在 GitHub Pages 的子路径下。</li>
+</ul>
+<p>内容所据的讲章稿日期为 2026-12-05（北京时间）。本页的核对时间以报告内的时间为准。</p>
+</section>
